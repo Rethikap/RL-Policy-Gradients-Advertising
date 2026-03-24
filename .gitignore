@@ -1,0 +1,32 @@
+# Data files (too large for git)
+data/avazu/
+data/criteo/
+*.csv
+*.tsv
+*.gz
+
+# Model weights
+*.pt
+*.pth
+
+# Numpy arrays (intermediate outputs)
+*.npy
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environments
+.env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

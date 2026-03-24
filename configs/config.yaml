@@ -1,0 +1,29 @@
+seed: 42
+device: "auto"  # auto, cpu, cuda
+
+data:
+  dataset: "avazu"           # avazu or criteo
+  data_path: "data/avazu/train.csv"
+  n_samples: 1_000_000      # subsample size (~1-5M rows)
+  val_fraction: 0.1
+  test_fraction: 0.1
+  n_actions: 10              # K discrete ad/bid bins
+
+model:
+  emb_dim: 16                # embedding dim for categoricals
+  hidden_dims: [256, 128]
+  dropout: 0.1
+
+train:
+  epochs: 10
+  batch_size: 2048
+  lr: 3.0e-4
+  ent_coef: 0.01             # entropy bonus coefficient
+  val_coef: 0.5              # value loss coefficient
+  max_grad_norm: 1.0
+  reward_normalize: true
+
+eval:
+  ips_clip: 50.0             # IPS importance weight clipping
+  n_bootstrap: 1000          # bootstrap samples for CIs
+  ci_level: 0.95
